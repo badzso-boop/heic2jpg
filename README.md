@@ -1,53 +1,66 @@
 # HEIC → JPG Konverter
 
-Python script HEIC képek automatikus JPG formátumba alakításához.
-
-## Követelmények
-
-- Python 3.8+
-- pip
+Python script HEIC képek automatikus JPG formátumba alakításához.  
+Telepítés után a `heic2jpg` parancs globálisan elérhető a rendszeren.
 
 ## Telepítés
 
 ```bash
-pip install -r requirements.txt
+git clone <repo-url>
+cd heic2jpg
+pip install -e .
 ```
+
+Ezután a `heic2jpg` parancs **bárhonnan elérhető** a terminálon.
 
 ## Használat
 
-```bash
-python heic_to_jpg.py <mappa_elérési_útja>
 ```
+heic2jpg <mappa> [opciók]
+```
+
+### Paraméterek
+
+| Paraméter | Rövid | Leírás | Alapértelmezett |
+|-----------|-------|--------|-----------------|
+| `mappa` | | A mappa ahol a HEIC fájlok vannak | _(kötelező)_ |
+| `--output MAPPA` | `-o` | Kimeneti mappa | `<mappa>/export` |
+| `--quality 1-100` | `-q` | JPEG minőség | `95` |
+| `--recursive` | `-r` | Almappákat is dolgozza fel | kikapcsolva |
+| `--help` | `-h` | Súgó megjelenítése | |
 
 ### Példák
 
-Adott mappa megadásával:
 ```bash
-python heic_to_jpg.py /ut/a/kepekhez
+# Alap használat - eredmény a Kepek/export/ mappába kerül
+heic2jpg /home/user/Kepek
+
+# Egyedi kimeneti mappa
+heic2jpg /home/user/Kepek --output /home/user/JPG
+
+# Aktuális mappa, kisebb fájlméret (85%-os minőség)
+heic2jpg . --quality 85
+
+# Almappákat is dolgozza fel
+heic2jpg /home/user/Kepek --recursive
+
+# Minden opció egyszerre
+heic2jpg /home/user/Kepek -q 100 -r -o /tmp/output
+
+# Súgó megjelenítése
+heic2jpg --help
 ```
-
-Az aktuális mappán futtatva:
-```bash
-python heic_to_jpg.py .
-```
-
-## Működés
-
-1. Megkeresi az összes `.heic` / `.HEIC` fájlt a megadott mappában
-2. Létrehoz egy `export/` almappát (ha még nem létezik)
-3. Minden HEIC képet 95%-os minőségű JPG-be konvertál
-4. Az eredeti fájlok **érintetlenek maradnak**
 
 ### Példa kimenet
 
 ```
-Találva 3 HEIC fájl. Konvertálás...
-  OK  IMG_0001.HEIC -> IMG_0001.jpg
-  OK  IMG_0002.HEIC -> IMG_0002.jpg
-  OK  IMG_0003.HEIC -> IMG_0003.jpg
+Találva 3 HEIC fájl. Konvertálás (95% minőség)...
+  OK    IMG_0001.HEIC -> IMG_0001.jpg
+  OK    IMG_0002.HEIC -> IMG_0002.jpg
+  OK    IMG_0003.HEIC -> IMG_0003.jpg
 
 Kész: 3 sikerült, 0 sikertelen.
-Kimenet: /ut/a/kepekhez/export
+Kimenet: /home/user/Kepek/export
 ```
 
 ## Fájlok
@@ -55,5 +68,6 @@ Kimenet: /ut/a/kepekhez/export
 | Fájl | Leírás |
 |------|--------|
 | `heic_to_jpg.py` | A fő konverter script |
+| `pyproject.toml` | Csomag konfiguráció (globális telepítéshez) |
 | `requirements.txt` | Python függőségek |
 | `README.md` | Ez a dokumentáció |
